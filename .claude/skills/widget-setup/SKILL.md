@@ -66,15 +66,16 @@ Inside `<head>`, include all of the following, filling in the actual values:
 - Only if a ratio actually causes a problem, add a cropped or padded version for `twitter:image`
   while leaving `og:image` on the full-resolution original. Do not do this pre-emptively.
 
-**Use literal characters, not HTML entities, in `og:*` and `twitter:*` `content` attributes.**
-Social-card scrapers read these values as plain text, not HTML, so they often do not decode
-entities — a title like `Foo &amp; Bar` can surface verbatim as "Foo &amp; Bar". Worse, an
-ampersand followed by a space (`Foo & Bar`) is not even a valid entity, so escaping is both
-unnecessary and harmful here. Write the literal character instead: `og:title` and
-`twitter:title` (and the matching `:description` tags) should contain `&`, not `&amp;`, and
-likewise use literal `—`, `<`, `>`, `'`, etc. (This applies only to the social-card meta
-`content` attributes; the human-visible `<title>` element and page body still follow normal
-HTML escaping rules.)
+**Use literal characters, not HTML entities, in every human-readable string in the `<head>`.**
+That covers the `<title>` element and the `content` of `<meta name="description">` and of every
+`og:*` and `twitter:*` text tag. Link unfurlers (Slack's among them), bookmark exporters, and
+scripts often read these values as raw text without decoding entities, so a title like
+`Foo &amp; Bar` can surface verbatim as "Foo &amp; Bar". An ampersand followed by a space
+(`Foo & Bar`) cannot start a character reference, so it is valid HTML as written and the entity is
+never needed there. Write `&`, `—`, `<`, `>`, and `'` literally. The one exception is a straight
+double quote inside a double-quoted `content` attribute, which must stay `&quot;`; prefer
+rephrasing or curly quotes so the case never arises. The page body still follows normal HTML
+escaping.
 
 ### 2. Footer with back-link and embed script
 
